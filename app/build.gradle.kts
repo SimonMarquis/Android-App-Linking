@@ -1,56 +1,44 @@
 plugins {
-    id("com.android.application")
-    kotlin("android")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
 }
 
 val versionMajor = 1
-val versionMinor = 2
+val versionMinor = 3
 val versionPatch = 0
 
 android {
-    compileSdk = 35
+    namespace = "fr.smarquis.applinks"
+    compileSdk = 37
     defaultConfig {
         applicationId = "fr.smarquis.applinks"
-        namespace = "fr.smarquis.applinks"
-        minSdk = 19
-        targetSdk = 35
+        minSdk = 24
+        targetSdk = 37
         versionCode = versionMajor * 1000000 + versionMinor * 10000 + versionPatch
         versionName = "$versionMajor.$versionMinor.$versionPatch"
     }
-    buildFeatures.viewBinding = true
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFile(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "17"
+    buildFeatures {
+        viewBinding = true
     }
 }
 
 dependencies {
-    implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
-    implementation("androidx.transition:transition-ktx:1.5.1")
-
-    implementation(platform("com.google.firebase:firebase-bom:29.0.4"))
-    implementation("com.google.firebase:firebase-dynamic-links-ktx")
-    implementation("com.google.firebase:firebase-analytics-ktx")
-    implementation("com.android.installreferrer:installreferrer:2.2")
-    implementation("androidx.localbroadcastmanager:localbroadcastmanager:1.1.0")
-
-    testImplementation("junit:junit:4.13.2")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.androidx.coordinatorlayout)
+    implementation(libs.androidx.transition.ktx)
+    implementation(libs.firebase.dynamic.links)
+    implementation(libs.firebase.analytics)
+    implementation(libs.installreferrer)
+    implementation(libs.localbroadcastmanager)
+    testImplementation(libs.junit)
 }
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
-
-apply(plugin = "com.google.gms.google-services")
