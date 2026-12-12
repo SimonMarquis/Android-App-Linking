@@ -25,4 +25,6 @@ dependencyResolutionManagement {
     }
 }
 
+rootProject.name = "Android-App-Linking"
+
 include(":app")
